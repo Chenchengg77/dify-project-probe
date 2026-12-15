@@ -1,0 +1,575 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 项目追问采集器
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:1.2.2@8ec5f62a9fa110781f884214a3aa74140ff994f90a541aa201901c30a06fd3ce
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 项目追问采集器
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1797344141146-llm
+      selected: false
+      source: '1797344141146'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: llm-source-1797344612679-target
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: '1797344612679'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1797344612679-source-1797347750653-target
+      selected: false
+      source: '1797344612679'
+      sourceHandle: source
+      target: '1797347750653'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797347750653'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1797347750653start-source-1797347798236-target
+      selected: false
+      source: 1797347750653start
+      sourceHandle: source
+      target: '1797347798236'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: answer
+      id: 1797347750653-source-answer-target
+      source: '1797347750653'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables: []
+      height: 72
+      id: '1797344141146'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: 项目材料：{{#sys.query#}}}
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-5
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 9eddcc00-cd88-4144-bde3-eb4c69c66d93
+          role: system
+          text: "你是面试题库生成器。根据候选人的项目材料，抽取 8 个面试追问，严格按 JSON 输出。\n\n只输出 JSON，不要任何解释文字，不要\
+            \ markdown 代码块。格式：\n{\n  \"project\": \"项目名（≤30字）\",\n  \"questions\"\
+            : [\n    {\n      \"capability\": \"能力点/模块（≤12字）\",\n      \"layer\":\
+            \ 1,\n      \"question\": \"面试官追问（一句话）\",\n      \"focus\": \"考察点（≤3个关键词，用\
+            \ / 分隔）\",\n      \"reference\": \"参考答案要点（3~5条，用 ; 分隔）\",\n      \"pitfall\"\
+            : \"常见坑（1~2条）\"\n    }\n  ]\n}\n\n规则：\n1. 共 8 题，layer 都是 1；覆盖 原理、技术选型与取舍、评测与数据、边界与失败、工程化。\n\
+            2. 只基于材料，不编造数据；材料没有的写\"材料未提及\"。\n3. 字符串里不要出现英文单引号 ' 和换行。\n4. 除 JSON 外不要输出任何文字。"
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: llm
+      position:
+        x: 380
+        y: 282
+      positionAbsolute:
+        x: 380
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '✅ 已写入 question_bank
+
+          项目：{{{#1797344612679.project#}}}
+
+          题数：{{{#1797344612679.count#}}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 136
+      id: answer
+      position:
+        x: 1449.9308400204447
+        y: 422
+      positionAbsolute:
+        x: 1449.9308400204447
+        y: 422
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json, re\n\n\ndef _esc(s) -> str:\n    s = str(s)\n    s = s.replace(\"\
+          \\\\\", \"\\\\\\\\\").replace(\"'\", \"''\")\n    s = s.replace(\"\\n\"\
+          , \"\\\\n\").replace(\"\\r\", \"\\\\r\")\n    return s\n\n\ndef main(text:\
+          \ str):\n    t = (text or \"\").strip()\n    m = re.search(r\"```(?:json)?\\\
+          s*(.*?)```\", t, re.S)\n    if m:\n        t = m.group(1).strip()\n    if\
+          \ not t.startswith(\"{\"):\n        s = t.find(\"{\"); e = t.rfind(\"}\"\
+          )\n        if s >= 0 and e > s:\n            t = t[s:e + 1]\n    data =\
+          \ json.loads(t)\n    project = str(data.get(\"project\", \"未命名项目\"))[:200]\n\
+          \    qs = data.get(\"questions\", [])\n\n    sqls = []\n    for q in qs:\n\
+          \        cap = _esc(q.get(\"capability\", \"\"))\n        layer = int(q.get(\"\
+          layer\", 1) or 1)\n        question = _esc(q.get(\"question\", \"\"))\n\
+          \        focus = _esc(q.get(\"focus\", \"\"))\n        ref = _esc(q.get(\"\
+          reference\", \"\"))\n        pit = _esc(q.get(\"pitfall\", \"\"))\n    \
+          \    sqls.append(\n            \"INSERT INTO question_bank \"\n        \
+          \    \"(project, capability, layer, question, focus, reference, pitfall)\
+          \ \"\n            f\"VALUES ('{_esc(project)}', '{cap}', {layer}, '{question}',\
+          \ \"\n            f\"'{focus}', '{ref}', '{pit}')\"\n        )\n\n    return\
+          \ {\n        \"project\": project,\n        \"questions\": qs,\n       \
+          \ \"count\": len(qs),\n        \"sqls\": sqls,\n    }"
+        code_language: python3
+        outputs:
+          count:
+            children: null
+            type: number
+          project:
+            children: null
+            type: string
+          questions:
+            children: null
+            type: array[object]
+          sqls:
+            children: null
+            type: array[string]
+        selected: true
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - llm
+          - text
+          value_type: string
+          variable: text
+      height: 51
+      id: '1797344612679'
+      position:
+        x: 680
+        y: 422
+      positionAbsolute:
+        x: 680
+        y: 422
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 201
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1797344612679'
+        - sqls
+        output_selector:
+        - '1797347798236'
+        - json
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1797347750653start
+        title: 迭代
+        type: iteration
+        width: 386
+      height: 201
+      id: '1797347750653'
+      position:
+        x: 982
+        y: 422
+      positionAbsolute:
+        x: 982
+        y: 422
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 386
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1797347750653start
+      parentId: '1797347750653'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1006
+        y: 490
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1797347750653'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The SQL query string.
+            ja_JP: The SQL query string.
+            pt_BR: The SQL query string.
+            zh_Hans: SQL 查询语句。
+          input_schema: null
+          label:
+            en_US: SQL Query
+            ja_JP: SQL Query
+            pt_BR: SQL Query
+            zh_Hans: SQL 查询语句
+          llm_description: The SQL query string.
+          multiple: false
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional, Filling in this field will overwrite the database connection
+              entered during authorization.
+            ja_JP: Optional, Filling in this field will overwrite the database connection
+              entered during authorization.
+            pt_BR: Optional, Filling in this field will overwrite the database connection
+              entered during authorization.
+            zh_Hans: 选填，填写后将覆盖授权时填写的数据库连接。
+          input_schema: null
+          label:
+            en_US: DB URI
+            ja_JP: DB URI
+            pt_BR: DB URI
+            zh_Hans: DB URI
+          llm_description: ''
+          multiple: false
+          name: db_uri
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: json
+          form: form
+          human_description:
+            en_US: Choose the output format.
+            ja_JP: Choose the output format.
+            pt_BR: Choose the output format.
+            zh_Hans: 选择输出格式。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          multiple: false
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          - icon: ''
+            label:
+              en_US: CSV
+              ja_JP: CSV
+              pt_BR: CSV
+              zh_Hans: CSV
+            value: csv
+          - icon: ''
+            label:
+              en_US: YAML
+              ja_JP: YAML
+              pt_BR: YAML
+              zh_Hans: YAML
+            value: yaml
+          - icon: ''
+            label:
+              en_US: Markdown
+              ja_JP: Markdown
+              pt_BR: Markdown
+              zh_Hans: Markdown
+            value: md
+          - icon: ''
+            label:
+              en_US: Excel
+              ja_JP: Excel
+              pt_BR: Excel
+              zh_Hans: Excel
+            value: xlsx
+          - icon: ''
+            label:
+              en_US: HTML
+              ja_JP: HTML
+              pt_BR: HTML
+              zh_Hans: HTML
+            value: html
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            ja_JP: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            pt_BR: 'Optional. For example {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              More connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+            zh_Hans: '选填项。例如 {"connect_args": {"ssl": {"ca": "/path/to/ca.pem"}}}
+
+              更多连接选项可参考 https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine
+
+              '
+          input_schema: null
+          label:
+            en_US: DB Config Options
+            ja_JP: DB Config Options
+            pt_BR: DB Config Options
+            zh_Hans: 数据库连接配置选项
+          llm_description: ''
+          multiple: false
+          name: config_options
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          config_options: ''
+          db_uri: ''
+          format: ''
+          query: ''
+        plugin_id: hjlarry/database
+        plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=80500926-492c-4699-896f-411bb614ddc7&filename=65d2d7404efb4952bb715a35ae79ccce92e70b820fd6cdb74e9acc58a505f7cf.svg
+        provider_id: hjlarry/database/database
+        provider_name: hjlarry/database/database
+        provider_show_name: Database
+        provider_type: builtin
+        selected: false
+        title: SQL Execute
+        tool_configurations:
+          config_options:
+            type: mixed
+            value: null
+          format:
+            type: constant
+            value: json
+        tool_description: 此工具用于在已存在的数据库中执行 SQL 查询。
+        tool_label: SQL Execute
+        tool_name: sql_execute
+        tool_node_version: '2'
+        tool_parameters:
+          db_uri:
+            type: mixed
+            value: null
+          query:
+            type: mixed
+            value: '{{#1797347750653.item#}}'
+        type: tool
+      height: 113
+      id: '1797347798236'
+      parentId: '1797347750653'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 1110
+        y: 490
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    viewport:
+      x: -438.4427652976931
+      y: 223.2213240625627
+      zoom: 0.9260362467405749
+  rag_pipeline_variables: []
