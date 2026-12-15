@@ -1,60 +1,98 @@
-# 项目追问采集器（Dify Chatflow + MySQL）
+# 项目追问模拟器（Dify Chatflow + MySQL）
 
-> 输入你的项目材料（README / 项目描述），自动生成 8 个面试追问并写入 MySQL 题库。
+> 输入项目材料 → 生成 8 个面试追问并写入题库 → 逐题模拟面试、评分、记录作答、按得分汇总。
+
+两个 Chatflow 共享同一个 MySQL：**采集器**负责把材料变成题库，**面试官**负责读库出题与评分。
 
 ## 截图
 
-| 运行结果 | 数据库（8 行） |
-|---|---|
-| ![运行](docs/01-run.png) | ![数据库](docs/02-db.png) |
+**模拟面试（得分 + 点评 + 下一题）**：
 
-## 流程图
+![模拟面试](docs/03-score-next.png)
+
+**按得分汇总（低到高）**：
+
+![成绩汇总](docs/04-scores.png)
+
+## 架构
+
+```
+App1 采集器「项目追问采集器」                App2 模拟面试官「模拟面试官」
+  项目材料                                    用户输入项目名
+     ↓                                            ↓
+  LLM 生成 8 题 JSON                         查 question_bank（未答题）
+     ↓                                            ↓
+  代码解析 + 拼 SQL                          用户作答 → LLM 评分
+     ↓                                            ↓
+  迭代逐条 INSERT ──→ question_bank ←──── 写入 attempts
+                                                  ↓
+                                              汇总查询（按 score 排序）
+```
+
+| 应用 | 职责 | 输入 | 输出 |
+|---|---|---|---|
+| App1 项目追问采集器 | 材料 → 题库 | 项目 README/描述 | 8 条追问写入 `question_bank` |
+| App2 模拟面试官 | 题库 → 问答评分 | 项目名 + 逐题回答 | 评分、下一题、汇总 |
+
+## App1：项目追问采集器
 
 ```
 开始（项目材料 = sys.query）
   └→ LLM：输出 {project, questions[8]} JSON
-      └→ 代码执行：解析 JSON + 拼 8 条 INSERT（做单引号转义）
+      └→ 代码执行：解析 JSON + 拼 8 条 INSERT（单引号转义）
           └→ 迭代（输入 sqls，Array[String]）
                └→ SQL Execute：SQL 查询语句 = 当前迭代 item
                    └→ 直接回复：✅ 已写入 question_bank / 项目 / 题数
 ```
+
+## App2：模拟面试官
+
+会话变量只有两个：`project`（当前项目名）、`current_id`（当前作答题目的 id）。
+
+```
+开始（sys.query = 用户这一轮说的话）
+  └→ 条件分支：project 为空？
+       ├ IF（第一轮：输入项目名）
+       │   查首题（SQL：LEFT JOIN attempts，取未答题）
+       │    → 解析首题（代码）
+       │    → 设首题状态（project / current_id）
+       │    → 回复首题
+       └ ELSE（后续：输入 = 回答）
+           取当前题（SQL，md）
+            → 评分（LLM）
+            → 解析评分（代码：解析 JSON + 拼 INSERT attempts）
+            → 写入作答（SQL）
+            → 查下一题（SQL：LEFT JOIN attempts，取未答题）
+            → 解析下一题（代码：has_next / next_reply）
+            → 还有题？
+                 ├ IF  → 更新当前题（current_id）→ 回复得分与下一题
+                 └ ELSE → 汇总查询（SQL，md）→ 重置会话 → 回复汇总
+```
+
+### 设计取舍
+
+- **不把题目放进会话变量**：每轮按 `current_id` 从库里取，状态只留 2 个变量，避免"会话变量里存着旧题"。
+- **用 `LEFT JOIN attempts ... a.id IS NULL` 找下一题**：不用在会话里维护 idx / 题库数组。
+- **SQL 由代码拼**：单引号/反斜杠/换行都转义；Dify 的迭代项拿不到对象子字段，所以先把 SQL 拼成字符串数组。
+- **节点改名**：同名 SQL 节点在变量选择器里无法区分，重命名后引用一目了然（改名后要重新选一次变量）。
 
 ## 数据库
 
 免费 MySQL 8（freesqldatabase.com，5MB）。表结构见 `sql/schema.sql`。
 
 - `question_bank`：题库（project / capability / layer / question / focus / reference / pitfall）
-- `attempts`：作答记录（为 App2 预留）
-
-## 设计说明
-
-### 为什么让代码节点拼 SQL
-
-Dify 迭代项只暴露 `item`（Object），**拿不到 capability 等子字段**。所以在代码节点里
-把每条 INSERT 拼成字符串（Array[String]），迭代只需要执行：
-
-```
-SQL 查询语句 = 当前迭代 item
-```
-
-### 转义
-
-- 提示词要求 LLM 输出中不要出现英文单引号
-- 代码里仍对 `'`、`\`、换行做转义，防止 SQL 语法错误
-
-### 模型
-
-默认 `gpt-5`（Dify 沙盒模型）；可换成 `deepseek-chat`（更省钱）。
+- `attempts`：作答记录（question_id / answer / score / feedback）
 
 ## 导入 / 复现
 
 1. 建表：在 MySQL 里执行 `sql/schema.sql`
 2. Dify 安装 Database 插件（作者 hjlarry），凭据填：
    `mysql+pymysql://<user>:<password>@<host>:3306/<db>`
-3. 工作室 → **导入 DSL**，选 `dsl/collector.yml`
-4. 预览里粘贴 `examples/sample-project.md`，发送
+3. 工作室 → **导入 DSL**：`dsl/collector.yml` 与 `dsl/interviewer.yml`
+4. App1 预览里粘贴 `examples/sample-project.md`，发送（写入 8 题）
+5. App2 预览里输入 `企业制度问答助手`，逐题回答
 
-> 导出的 `.ifpkg` 是 zip 包：`manifest.yaml` + `app.yaml`；`dsl/collector.yml` 就是解包出的 app.yaml。
+> 导出的 `.ifpkg` 是 zip 包：`manifest.yaml` + `app.yaml`；`dsl/*.yml` 是解包出的 app.yaml。
 
 ## 依赖
 
@@ -65,7 +103,8 @@ SQL 查询语句 = 当前迭代 item
 
 ## 已知限制
 
-- 同一项目重复运行会**重复插入**（没有去重）
-- 免费库 5MB，容量很小
-- 目前只有 App1（采集入库）；**App2 模拟面试（查库 → 评分 → 弱项）还没做**
-- 材料是纯文本（粘贴），不支持上传 PDF/DOCX
+- 同一项目重复运行 App1 会**重复插入**（没有去重）
+- 免费库 5MB，且 `max_user_connections` 较小（Dify 插件 + phpMyAdmin 同时用可能超限）
+- 题目是纯文本材料生成；App1 不支持上传 PDF/DOCX
+- App2 的问题顺序按 `question_bank.id`；没有随机抽题
+- 没有做"答完自动出报告"的导出功能；汇总只在对话里展示
