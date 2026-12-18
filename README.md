@@ -122,7 +122,7 @@ App1 采集器「项目追问采集器」                App2 模拟面试官「
 | langgenius/deepseek | 0.0.29 |
 | bowenliang123/md_exporter | 4.0.0 |
 
-> LLM 用 `deepseek-chat`（Dify 模型供应商里配置 DeepSeek API Key 即可）。
+> LLM 用 `deepseek-flash`（Dify 模型供应商里配置 DeepSeek API Key 即可）。
 
 ## 已知限制
 
