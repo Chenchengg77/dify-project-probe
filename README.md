@@ -22,9 +22,9 @@
 |---|---|
 | ![App2 画布](docs/03-app2-flow.png) | ![App2 评分](docs/04-app2-score.png) |
 
-| 成绩汇总（按得分升序） | 作答记录（attempts 8 行） |
+| 报告导出（Markdown Exporter → DOCX） | 作答记录（attempts 8 行） |
 |---|---|
-| ![App2 汇总](docs/05-app2-summary.png) | ![App2 attempts](docs/06-app2-db.png) |
+| ![App2 报告](docs/08-app2-report.png) | ![App2 attempts](docs/06-app2-db.png) |
 
 ## 架构
 
@@ -83,7 +83,7 @@ App1 采集器「项目追问采集器」                App2 模拟面试官「
             → 解析下一题（代码：has_next / next_reply）
             → 还有题？
                  ├ IF  → 更新当前题（current_id）→ 回复得分与下一题
-                 └ ELSE → 汇总查询（SQL，md）→ 重置会话 → 回复汇总
+                 └ ELSE → 汇总查询（SQL，json）→ 报告拼接（代码）→ 重置会话 → Markdown➡DOCX（导出）→ 回复汇总
 ```
 
 ### 设计取舍
@@ -93,6 +93,7 @@ App1 采集器「项目追问采集器」                App2 模拟面试官「
 - **SQL 由代码拼**：单引号/反斜杠/换行都转义；Dify 的迭代项拿不到对象子字段，所以先把 SQL 拼成字符串数组。
 - **重新采集 = 覆盖**：代码节点把「2 条 DELETE（先 attempts 后 question_bank）+ 8 条 INSERT」拼进 `sqls`，迭代按顺序执行；避免重复插入。
 - **随机出题**：`查首题` / `查下一题` 使用 `ORDER BY RAND()`，每次出题顺序不同。
+- **报告式导出**：代码节点把 8 行数据拼成「标题 + 总览 + 成绩一览 + 逐题点评」的 Markdown，再交给 Markdown Exporter 转 DOCX；比直接塞 SQL 表格排版好（长文本不再把「能力点」列挤成竖排）。
 - **节点改名**：同名 SQL 节点在变量选择器里无法区分，重命名后引用一目了然（改名后要重新选一次变量）。
 
 ## 数据库
@@ -118,7 +119,10 @@ App1 采集器「项目追问采集器」                App2 模拟面试官「
 | 插件 | 版本 |
 |---|---|
 | hjlarry/database | 0.0.6 |
-| langgenius/openai | 1.2.2 |
+| langgenius/deepseek | 0.0.29 |
+| bowenliang123/md_exporter | 4.0.0 |
+
+> LLM 用 `deepseek-chat`（Dify 模型供应商里配置 DeepSeek API Key 即可）。
 
 ## 已知限制
 
@@ -126,4 +130,4 @@ App1 采集器「项目追问采集器」                App2 模拟面试官「
 - 出题顺序随机（`ORDER BY RAND()`），同一轮顺序不可复现
 - 免费库 5MB，且 `max_user_connections` 较小（Dify 插件 + phpMyAdmin 同时用可能超限）
 - App1 支持粘贴文本或上传 PDF / DOCX（需有文本层）；扫描件 PDF 不支持
-- 没有做"答完自动出报告"的导出功能；汇总只在对话里展示
+- 报告导出只做了 DOCX（Markdown Exporter）；没有 PDF 或在线分享链接

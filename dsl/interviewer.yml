@@ -10,12 +10,17 @@ dependencies:
 - current_identifier: null
   type: marketplace
   value:
+    marketplace_plugin_unique_identifier: bowenliang123/md_exporter:4.0.0@eff5440a18b9fa10d7fe3f0a1b5a2ef1bf78ab8a19dd92e273daf7a346553106
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
     marketplace_plugin_unique_identifier: hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f
     version: null
 - current_identifier: null
   type: marketplace
   value:
-    marketplace_plugin_unique_identifier: langgenius/openai:1.2.2@8ec5f62a9fa110781f884214a3aa74140ff994f90a541aa201901c30a06fd3ce
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.29@8aff4576395a45520e0637a2c46226c742e188a56ff3b85045357fbe551277d0
     version: null
 kind: app
 site:
@@ -162,6 +167,7 @@ workflow:
         sourceType: assigner
         targetType: answer
       id: 1797356811074-source-answer-target
+      selected: false
       source: '1797356811074'
       sourceHandle: source
       target: answer
@@ -174,6 +180,7 @@ workflow:
         sourceType: if-else
         targetType: tool
       id: 1797356414622-false-1797357249665-target
+      selected: false
       source: '1797356414622'
       sourceHandle: 'false'
       target: '1797357249665'
@@ -186,6 +193,7 @@ workflow:
         sourceType: tool
         targetType: llm
       id: 1797357249665-source-1797357328797-target
+      selected: false
       source: '1797357249665'
       sourceHandle: source
       target: '1797357328797'
@@ -198,6 +206,7 @@ workflow:
         sourceType: llm
         targetType: code
       id: 1797357328797-source-1797357470632-target
+      selected: false
       source: '1797357328797'
       sourceHandle: source
       target: '1797357470632'
@@ -210,6 +219,7 @@ workflow:
         sourceType: code
         targetType: tool
       id: 1797357470632-source-1797357556923-target
+      selected: false
       source: '1797357470632'
       sourceHandle: source
       target: '1797357556923'
@@ -222,6 +232,7 @@ workflow:
         sourceType: tool
         targetType: tool
       id: 1797357556923-source-1797357598809-target
+      selected: false
       source: '1797357556923'
       sourceHandle: source
       target: '1797357598809'
@@ -234,6 +245,7 @@ workflow:
         sourceType: tool
         targetType: code
       id: 1797357598809-source-1797357712936-target
+      selected: false
       source: '1797357598809'
       sourceHandle: source
       target: '1797357712936'
@@ -246,6 +258,7 @@ workflow:
         sourceType: code
         targetType: if-else
       id: 1797357712936-source-1797357812576-target
+      selected: false
       source: '1797357712936'
       sourceHandle: source
       target: '1797357812576'
@@ -258,6 +271,7 @@ workflow:
         sourceType: if-else
         targetType: assigner
       id: 1797357812576-true-1797357866535-target
+      selected: false
       source: '1797357812576'
       sourceHandle: 'true'
       target: '1797357866535'
@@ -270,6 +284,7 @@ workflow:
         sourceType: assigner
         targetType: answer
       id: 1797357866535-source-1797357902587-target
+      selected: false
       source: '1797357866535'
       sourceHandle: source
       target: '1797357902587'
@@ -282,6 +297,7 @@ workflow:
         sourceType: if-else
         targetType: tool
       id: 1797357812576-false-1797357927316-target
+      selected: false
       source: '1797357812576'
       sourceHandle: 'false'
       target: '1797357927316'
@@ -291,24 +307,51 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        sourceType: tool
-        targetType: assigner
-      id: 1797357927316-source-1797357968471-target
-      source: '1797357927316'
+        sourceType: assigner
+        targetType: tool
+      id: 1797357968471-source-1797585085926-target
+      selected: false
+      source: '1797357968471'
       sourceHandle: source
-      target: '1797357968471'
+      target: '1797585085926'
       targetHandle: target
       type: custom
       zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
-        sourceType: assigner
+        sourceType: tool
         targetType: answer
-      id: 1797357968471-source-1797358104533-target
-      source: '1797357968471'
+      id: 1797585085926-source-1797358104533-target
+      selected: false
+      source: '1797585085926'
       sourceHandle: source
       target: '1797358104533'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1797357927316-source-1797586572803-target
+      selected: false
+      source: '1797357927316'
+      sourceHandle: source
+      target: '1797586572803'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: assigner
+      id: 1797586572803-source-1797357968471-target
+      source: '1797586572803'
+      sourceHandle: source
+      target: '1797357968471'
       targetHandle: target
       type: custom
       zIndex: 0
@@ -592,7 +635,7 @@ workflow:
       positionAbsolute:
         x: 712.314331330208
         y: 165.48534935833658
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -907,8 +950,8 @@ workflow:
           completion_params:
             temperature: 0.7
           mode: chat
-          name: gpt-5
-          provider: langgenius/openai/openai
+          name: deepseek-flash
+          provider: langgenius/deepseek/deepseek
         prompt_template:
         - id: 5127d82d-88ad-4db3-aa71-3d23a18d2789
           role: system
@@ -1748,7 +1791,7 @@ workflow:
             value: null
           format:
             type: constant
-            value: md
+            value: json
         tool_description: 此工具用于在已存在的数据库中执行 SQL 查询。
         tool_label: SQL Execute
         tool_name: sql_execute
@@ -1802,11 +1845,11 @@ workflow:
       height: 109
       id: '1797357968471'
       position:
-        x: 2035.40314662739
-        y: 913.8428594034914
+        x: 2008.120248430203
+        y: 1173.030392276769
       positionAbsolute:
-        x: 2035.40314662739
-        y: 913.8428594034914
+        x: 2008.120248430203
+        y: 1173.030392276769
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1814,30 +1857,252 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        answer: '本轮面试结束。按得分从低到高：
+        answer: '{{#1797586572803.report#}}
 
 
-          {{#1797357927316.text#}}'
+          {{#1797585085926.files#}}'
         selected: false
         title: "\t回复汇总"
         type: answer
         variables: []
-      height: 117
+      height: 120
       id: '1797358104533'
       position:
-        x: 2252.5141364146953
-        y: 1090.031383690262
+        x: 2398.8609668027707
+        y: 1160.9577967611438
       positionAbsolute:
-        x: 2252.5141364146953
-        y: 1090.031383690262
+        x: 2398.8609668027707
+        y: 1160.9577967611438
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
       zIndex: 0
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Markdown text
+            ja_JP: Markdown text
+            pt_BR: Markdown text
+            zh_Hans: Markdown格式文本
+          input_schema: null
+          label:
+            en_US: Markdown text
+            ja_JP: Markdown text
+            pt_BR: Markdown text
+            zh_Hans: Markdown格式文本
+          llm_description: ''
+          multiple: false
+          name: md_text
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional docx template file for styling。Use "Home"-"Styles Pane"
+              in Microsoft Word to edit styles of the docx file.
+            ja_JP: Optional docx template file for styling。Use "Home"-"Styles Pane"
+              in Microsoft Word to edit styles of the docx file.
+            pt_BR: Optional docx template file for styling。Use "Home"-"Styles Pane"
+              in Microsoft Word to edit styles of the docx file.
+            zh_Hans: 可选的docx模板文件，用于样式控制。使用Microsoft Word中“开始”-“样式窗格”对docx文件的样式进行编辑。
+          input_schema: null
+          label:
+            en_US: DOCX Template File
+            ja_JP: DOCX Template File
+            pt_BR: DOCX Template File
+            zh_Hans: DOCX 模板文件
+          llm_description: An optional .pptx file that serves as a template for the
+            generated presentation
+          multiple: false
+          name: docx_template_file
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional custom output file name, and the filename suffix is not
+              required.
+            ja_JP: Optional custom output file name, and the filename suffix is not
+              required.
+            pt_BR: Optional custom output file name, and the filename suffix is not
+              required.
+            zh_Hans: 可选的自定义输出文件名，后缀名无需指定
+          input_schema: null
+          label:
+            en_US: Output Filename
+            ja_JP: Output Filename
+            pt_BR: Output Filename
+            zh_Hans: 输出文件名
+          llm_description: ''
+          multiple: false
+          name: output_filename
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 'false'
+          form: form
+          human_description:
+            en_US: Whether to include table of contents at the beginning of the DOCX
+              file
+            ja_JP: Whether to include table of contents at the beginning of the DOCX
+              file
+            pt_BR: Whether to include table of contents at the beginning of the DOCX
+              file
+            zh_Hans: 是否在包含目录在DOCX文件开头
+          input_schema: null
+          label:
+            en_US: Include Table of Contents
+            ja_JP: Include Table of Contents
+            pt_BR: Include Table of Contents
+            zh_Hans: 包含目录
+          llm_description: ''
+          multiple: false
+          name: enable_toc
+          options:
+          - icon: ''
+            label:
+              en_US: 'Yes'
+              ja_JP: 'Yes'
+              pt_BR: 'Yes'
+              zh_Hans: 是
+            value: 'true'
+          - icon: ''
+            label:
+              en_US: 'No'
+              ja_JP: 'No'
+              pt_BR: 'No'
+              zh_Hans: 否
+            value: 'false'
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          docx_template_file: ''
+          enable_toc: ''
+          md_text: ''
+          output_filename: ''
+        plugin_id: bowenliang123/md_exporter
+        plugin_unique_identifier: bowenliang123/md_exporter:4.0.0@eff5440a18b9fa10d7fe3f0a1b5a2ef1bf78ab8a19dd92e273daf7a346553106
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=80500926-492c-4699-896f-411bb614ddc7&filename=94713265c9473c3bd2bc8b0dd0794ad40955b7431610243bbd00ab02dae281cf.png
+        provider_id: bowenliang123/md_exporter/md_exporter
+        provider_name: bowenliang123/md_exporter/md_exporter
+        provider_show_name: Markdown 转换器
+        provider_type: builtin
+        selected: false
+        title: Markdown ⮕ DOCX
+        tool_configurations:
+          enable_toc:
+            type: constant
+            value: 'false'
+        tool_description: 将 Markdown 转换为 DOCX 文件的工具
+        tool_label: Markdown ⮕ DOCX
+        tool_name: md_to_docx
+        tool_node_version: '2'
+        tool_parameters:
+          docx_template_file:
+            type: constant
+            value: null
+          md_text:
+            type: mixed
+            value: '{{#1797586572803.report#}}'
+          output_filename:
+            type: mixed
+            value: 面试成绩单
+        type: tool
+      height: 87
+      id: '1797585085926'
+      position:
+        x: 2279.6212222519357
+        y: 946.6484003487014
+      positionAbsolute:
+        x: 2279.6212222519357
+        y: 946.6484003487014
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "def main(sql_json, project: str):\n    rows = []\n    try:\n      \
+          \  if isinstance(sql_json, list) and sql_json:\n            rows = sql_json[0].get(\"\
+          result\", []) or []\n        elif isinstance(sql_json, dict):\n        \
+          \    rows = sql_json.get(\"result\", []) or []\n    except Exception:\n\
+          \        rows = []\n\n    def num(r):\n        try:\n            return\
+          \ float(r.get(\"score\") or 0)\n        except Exception:\n            return\
+          \ 0.0\n\n    rows = sorted(rows, key=num)\n    n = len(rows)\n    avg =\
+          \ round(sum(num(r) for r in rows) / n, 1) if n else 0\n\n    lines = [f\"\
+          # 面试成绩单 · {project or '未命名项目'}\", \"\"]\n    lines.append(f\"共 {n} 题 ｜ 平均分\
+          \ {avg}\")\n    if n:\n        lines.append(\n            f\"最高分 {rows[-1].get('score')}（{rows[-1].get('capability','')}）｜\
+          \ \"\n            f\"最低分 {rows[0].get('score')}（{rows[0].get('capability','')}）\"\
+          \n        )\n    lines += [\"\", \"## 成绩一览\", \"\", \"| 能力点 | 得分 |\", \"\
+          |---|---|\"]\n    for r in rows:\n        lines.append(f\"| {r.get('capability','')}\
+          \ | {r.get('score','')} |\")\n    lines += [\"\", \"## 逐题点评\", \"\"]\n \
+          \   for i, r in enumerate(rows, 1):\n        lines.append(f\"### {i}. {r.get('capability','')}（{r.get('score','')}\
+          \ 分）\")\n        lines.append(\"\")\n        lines.append(f\"**问题**：{r.get('question','')}\"\
+          )\n        lines.append(\"\")\n        lines.append(f\"**点评**：{r.get('feedback','')}\"\
+          )\n        lines.append(\"\")\n    return {\"report\": \"\\n\".join(lines)}"
+        code_language: python3
+        outputs:
+          report:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 4
+        type: code
+        variables:
+        - value_selector:
+          - '1797357927316'
+          - json
+          value_type: array[object]
+          variable: sql_json
+        - value_selector:
+          - conversation
+          - project
+          value_type: string
+          variable: project
+      height: 51
+      id: '1797586572803'
+      position:
+        x: 1903.5358053409855
+        y: 992.1198973440132
+      positionAbsolute:
+        x: 1903.5358053409855
+        y: 992.1198973440132
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
     viewport:
-      x: -247.10809577011037
-      y: 203.50281145531352
-      zoom: 0.6597539553864482
+      x: -966.4882398720465
+      y: -295.53173577308735
+      zoom: 0.6597539553864479
   rag_pipeline_variables: []
