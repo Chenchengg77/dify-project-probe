@@ -6,13 +6,21 @@
 
 ## 截图
 
-**模拟面试（得分 + 点评 + 下一题）**：
+**App1 采集器「项目追问采集器」**
 
-![模拟面试](docs/03-score-next.png)
+| 运行结果（生成 8 题并写库） | 题库（question_bank 8 行） |
+|---|---|
+| ![App1 运行](docs/01-app1-run.png) | ![App1 题库](docs/02-app1-db.png) |
 
-**按得分汇总（低到高）**：
+**App2 模拟面试官「模拟面试官」**
 
-![成绩汇总](docs/04-scores.png)
+| 画布（18 节点状态机） | 逐题评分（得分 + 点评 + 下一题） |
+|---|---|
+| ![App2 画布](docs/03-app2-flow.png) | ![App2 评分](docs/04-app2-score.png) |
+
+| 成绩汇总（按得分升序） | 作答记录（attempts 8 行） |
+|---|---|
+| ![App2 汇总](docs/05-app2-summary.png) | ![App2 attempts](docs/06-app2-db.png) |
 
 ## 架构
 
