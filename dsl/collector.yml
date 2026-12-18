@@ -250,20 +250,24 @@ workflow:
           , \"\\\\n\").replace(\"\\r\", \"\\\\r\")\n    return s\n\n\ndef main(text:\
           \ str):\n    t = (text or \"\").strip()\n    m = re.search(r\"```(?:json)?\\\
           s*(.*?)```\", t, re.S)\n    if m:\n        t = m.group(1).strip()\n    if\
-          \ not t.startswith(\"{\"):\n        s = t.find(\"{\"); e = t.rfind(\"}\"\
-          )\n        if s >= 0 and e > s:\n            t = t[s:e + 1]\n    data =\
-          \ json.loads(t)\n    project = str(data.get(\"project\", \"未命名项目\"))[:200]\n\
-          \    qs = data.get(\"questions\", [])\n\n    sqls = []\n    for q in qs:\n\
-          \        cap = _esc(q.get(\"capability\", \"\"))\n        layer = int(q.get(\"\
-          layer\", 1) or 1)\n        question = _esc(q.get(\"question\", \"\"))\n\
-          \        focus = _esc(q.get(\"focus\", \"\"))\n        ref = _esc(q.get(\"\
-          reference\", \"\"))\n        pit = _esc(q.get(\"pitfall\", \"\"))\n    \
-          \    sqls.append(\n            \"INSERT INTO question_bank \"\n        \
-          \    \"(project, capability, layer, question, focus, reference, pitfall)\
-          \ \"\n            f\"VALUES ('{_esc(project)}', '{cap}', {layer}, '{question}',\
-          \ \"\n            f\"'{focus}', '{ref}', '{pit}')\"\n        )\n\n    return\
-          \ {\n        \"project\": project,\n        \"questions\": qs,\n       \
-          \ \"count\": len(qs),\n        \"sqls\": sqls,\n    }"
+          \ not t.startswith(\"{\"):\n        s = t.find(\"{\")\n        e = t.rfind(\"\
+          }\")\n        if s >= 0 and e > s:\n            t = t[s:e + 1]\n    data\
+          \ = json.loads(t)\n    project = str(data.get(\"project\", \"未命名项目\"))[:200]\n\
+          \    qs = data.get(\"questions\", [])\n\n    project_esc = _esc(project)\n\
+          \    sqls = [\n        \"DELETE FROM attempts WHERE question_id IN \"\n\
+          \        f\"(SELECT id FROM question_bank WHERE project = '{project_esc}')\"\
+          ,\n        f\"DELETE FROM question_bank WHERE project = '{project_esc}'\"\
+          ,\n    ]\n\n    for q in qs:\n        cap = _esc(q.get(\"capability\", \"\
+          \"))\n        layer = int(q.get(\"layer\", 1) or 1)\n        question =\
+          \ _esc(q.get(\"question\", \"\"))\n        focus = _esc(q.get(\"focus\"\
+          , \"\"))\n        ref = _esc(q.get(\"reference\", \"\"))\n        pit =\
+          \ _esc(q.get(\"pitfall\", \"\"))\n        sqls.append(\n            \"INSERT\
+          \ INTO question_bank \"\n            \"(project, capability, layer, question,\
+          \ focus, reference, pitfall) \"\n            f\"VALUES ('{project_esc}',\
+          \ '{cap}', {layer}, '{question}', \"\n            f\"'{focus}', '{ref}',\
+          \ '{pit}')\"\n        )\n\n    return {\n        \"project\": project,\n\
+          \        \"questions\": qs,\n        \"count\": len(qs),\n        \"sqls\"\
+          : sqls,\n    }"
         code_language: python3
         outputs:
           count:
@@ -569,7 +573,7 @@ workflow:
       width: 242
       zIndex: 1001
     viewport:
-      x: -438.4427652976931
-      y: 223.2213240625627
-      zoom: 0.9260362467405749
+      x: -181.42376795717303
+      y: 132.98092564600825
+      zoom: 0.8061613762326362
   rag_pipeline_variables: []

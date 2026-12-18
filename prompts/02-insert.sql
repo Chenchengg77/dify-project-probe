@@ -1,7 +1,8 @@
--- 说明：迭代内部的 SQL 不再手写模板。
--- 代码节点（src/code_parse_questions.py）会生成每条 INSERT 字符串（含单引号转义），
--- 迭代的输入改为这个 Array[String]，SQL 节点只需要放一个变量：当前迭代 item。
+-- 说明：迭代内部的 SQL 不手写模板。
+-- 代码节点（src/code_parse_questions.py）会生成一个 sqls 数组：
+--   2 条 DELETE（先删该项目的历史 attempts，再删旧题）+ 8 条 INSERT（含单引号转义）
+-- 迭代的输入是 Array[String]（共 10 条），SQL 节点只需要放一个变量：当前迭代 item。
 --
--- 生成的 SQL 形如：
+-- 生成的 INSERT 形如：
 -- INSERT INTO question_bank (project, capability, layer, question, focus, reference, pitfall)
 -- VALUES ('企业制度问答助手', '检索融合原理', 1, '你们如何将 BM25 与向量召回做 RRF 融合，打分是否做过归一或权重调节？', 'RRF/归一化/权重', '先以 BM25 与向量双路召回，使用 RRF 融合两路结果…', '混淆融合与重排序；编造未给出的参数');

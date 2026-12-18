@@ -47,11 +47,13 @@ App1 采集器「项目追问采集器」                App2 模拟面试官「
 ```
 开始（项目材料 = sys.query）
   └→ LLM：输出 {project, questions[8]} JSON
-      └→ 代码执行：解析 JSON + 拼 8 条 INSERT（单引号转义）
-          └→ 迭代（输入 sqls，Array[String]）
+      └→ 代码执行：解析 JSON + 拼 2 条 DELETE + 8 条 INSERT（单引号转义）
+          └→ 迭代（输入 sqls，Array[String]，共 10 条）
                └→ SQL Execute：SQL 查询语句 = 当前迭代 item
                    └→ 直接回复：✅ 已写入 question_bank / 项目 / 题数
 ```
+
+> 重新采集 = 覆盖：先删该项目的历史作答（attempts）和旧题（question_bank），再写入新 8 条，避免重复插入。
 
 ## App2：模拟面试官
 
@@ -82,6 +84,8 @@ App1 采集器「项目追问采集器」                App2 模拟面试官「
 - **不把题目放进会话变量**：每轮按 `current_id` 从库里取，状态只留 2 个变量，避免"会话变量里存着旧题"。
 - **用 `LEFT JOIN attempts ... a.id IS NULL` 找下一题**：不用在会话里维护 idx / 题库数组。
 - **SQL 由代码拼**：单引号/反斜杠/换行都转义；Dify 的迭代项拿不到对象子字段，所以先把 SQL 拼成字符串数组。
+- **重新采集 = 覆盖**：代码节点把「2 条 DELETE（先 attempts 后 question_bank）+ 8 条 INSERT」拼进 `sqls`，迭代按顺序执行；避免重复插入。
+- **随机出题**：`查首题` / `查下一题` 使用 `ORDER BY RAND()`，每次出题顺序不同。
 - **节点改名**：同名 SQL 节点在变量选择器里无法区分，重命名后引用一目了然（改名后要重新选一次变量）。
 
 ## 数据库
@@ -111,8 +115,8 @@ App1 采集器「项目追问采集器」                App2 模拟面试官「
 
 ## 已知限制
 
-- 同一项目重复运行 App1 会**重复插入**（没有去重）
+- 同一项目重新采集会**覆盖旧题库并清空历史作答**（没有版本/归档）
+- 出题顺序随机（`ORDER BY RAND()`），同一轮顺序不可复现
 - 免费库 5MB，且 `max_user_connections` 较小（Dify 插件 + phpMyAdmin 同时用可能超限）
 - 题目是纯文本材料生成；App1 不支持上传 PDF/DOCX
-- App2 的问题顺序按 `question_bank.id`；没有随机抽题
 - 没有做"答完自动出报告"的导出功能；汇总只在对话里展示

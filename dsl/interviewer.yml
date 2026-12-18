@@ -341,11 +341,11 @@ workflow:
       height: 101
       id: answer
       position:
-        x: 1578.2821136076795
-        y: 408
+        x: 1308.484564768829
+        y: 414.06286626604157
       positionAbsolute:
-        x: 1578.2821136076795
-        y: 408
+        x: 1308.484564768829
+        y: 414.06286626604157
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -580,19 +580,19 @@ workflow:
 
               WHERE q.project = ''{{#sys.query#}}'' AND a.id IS NULL
 
-              ORDER BY q.id
+              ORDER BY RAND()
 
               LIMIT 1'
         type: tool
       height: 113
       id: '1797356559419'
       position:
-        x: 682
-        y: 408
+        x: 712.314331330208
+        y: 165.48534935833658
       positionAbsolute:
-        x: 682
-        y: 408
-      selected: false
+        x: 712.314331330208
+        y: 165.48534935833658
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -639,11 +639,11 @@ workflow:
       height: 51
       id: '1797356701855'
       position:
-        x: 984
-        y: 408
+        x: 808.1768782847939
+        y: 459.53436326135346
       positionAbsolute:
-        x: 984
-        y: 408
+        x: 808.1768782847939
+        y: 459.53436326135346
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -675,11 +675,11 @@ workflow:
       height: 109
       id: '1797356811074'
       position:
-        x: 1286
-        y: 408
+        x: 1140.491209615002
+        y: 198.83111382156534
       positionAbsolute:
-        x: 1286
-        y: 408
+        x: 1140.491209615002
+        y: 198.83111382156534
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -888,11 +888,11 @@ workflow:
       height: 113
       id: '1797357249665'
       position:
-        x: 682
-        y: 560
+        x: 401.59243519557674
+        y: 758.9345266805168
       positionAbsolute:
-        x: 682
-        y: 560
+        x: 401.59243519557674
+        y: 758.9345266805168
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -949,11 +949,11 @@ workflow:
       height: 87
       id: '1797357328797'
       position:
-        x: 984
-        y: 560
+        x: 368.6190739967792
+        y: 1111.7208302097843
       positionAbsolute:
-        x: 984
-        y: 560
+        x: 368.6190739967792
+        y: 1111.7208302097843
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1007,11 +1007,11 @@ workflow:
       height: 51
       id: '1797357470632'
       position:
-        x: 1286
-        y: 560
+        x: 720.1330203827683
+        y: 786.4134930555325
       positionAbsolute:
-        x: 1286
-        y: 560
+        x: 720.1330203827683
+        y: 786.4134930555325
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1214,11 +1214,11 @@ workflow:
       height: 113
       id: '1797357556923'
       position:
-        x: 1588
-        y: 560
+        x: 808.1768782847939
+        y: 1097.2977009677072
       positionAbsolute:
-        x: 1588
-        y: 560
+        x: 808.1768782847939
+        y: 1097.2977009677072
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1424,18 +1424,18 @@ workflow:
 
               WHERE q.project = ''{{#conversation.project#}}'' AND a.id IS NULL
 
-              ORDER BY q.id
+              ORDER BY RAND()
 
               LIMIT 1'
         type: tool
       height: 113
       id: '1797357598809'
       position:
-        x: 1890
-        y: 560
+        x: 1085.498507354239
+        y: 781.1799506534314
       positionAbsolute:
-        x: 1890
-        y: 560
+        x: 1085.498507354239
+        y: 781.1799506534314
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1476,11 +1476,11 @@ workflow:
       height: 51
       id: '1797357712936'
       position:
-        x: 2192
-        y: 560
+        x: 1204.5732400110505
+        y: 1138.269691983945
       positionAbsolute:
-        x: 2192
-        y: 560
+        x: 1204.5732400110505
+        y: 1138.269691983945
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1505,11 +1505,11 @@ workflow:
       height: 123
       id: '1797357812576'
       position:
-        x: 2494
-        y: 560
+        x: 1476.678819676843
+        y: 768.3958442910927
       positionAbsolute:
-        x: 2494
-        y: 560
+        x: 1476.678819676843
+        y: 768.3958442910927
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1533,11 +1533,11 @@ workflow:
       height: 83
       id: '1797357866535'
       position:
-        x: 2796
-        y: 560
+        x: 1807.0292603402554
+        y: 768.3958442910927
       positionAbsolute:
-        x: 2796
-        y: 560
+        x: 1807.0292603402554
+        y: 768.3958442910927
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1557,11 +1557,11 @@ workflow:
       height: 138
       id: '1797357902587'
       position:
-        x: 3104.0628662660415
-        y: 461.4784231768241
+        x: 2191.802566236672
+        y: 631.8491645038172
       positionAbsolute:
-        x: 3104.0628662660415
-        y: 461.4784231768241
+        x: 2191.802566236672
+        y: 631.8491645038172
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1770,11 +1770,11 @@ workflow:
       height: 113
       id: '1797357927316'
       position:
-        x: 2796
-        y: 682
+        x: 1654.3900612229909
+        y: 1081.5580682970888
       positionAbsolute:
-        x: 2796
-        y: 682
+        x: 1654.3900612229909
+        y: 1081.5580682970888
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1802,11 +1802,11 @@ workflow:
       height: 109
       id: '1797357968471'
       position:
-        x: 3086.2412856794303
-        y: 758.9345266805168
+        x: 2035.40314662739
+        y: 913.8428594034914
       positionAbsolute:
-        x: 3086.2412856794303
-        y: 758.9345266805168
+        x: 2035.40314662739
+        y: 913.8428594034914
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1825,19 +1825,19 @@ workflow:
       height: 117
       id: '1797358104533'
       position:
-        x: 3398.8513016450033
-        y: 682
+        x: 2252.5141364146953
+        y: 1090.031383690262
       positionAbsolute:
-        x: 3398.8513016450033
-        y: 682
-      selected: true
+        x: 2252.5141364146953
+        y: 1090.031383690262
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
       zIndex: 0
     viewport:
-      x: -425.1080957701099
-      y: 207.50281145531363
-      zoom: 0.6597539553864479
+      x: -247.10809577011037
+      y: 203.50281145531352
+      zoom: 0.6597539553864482
   rag_pipeline_variables: []
