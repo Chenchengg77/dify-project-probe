@@ -12,6 +12,10 @@
 |---|---|
 | ![App1 运行](docs/01-app1-run.png) | ![App1 题库](docs/02-app1-db.png) |
 
+**App1 文件上传（文档提取器：PDF / DOCX）**
+
+![App1 上传](docs/07-app1-upload.png)
+
 **App2 模拟面试官「模拟面试官」**
 
 | 画布（18 节点状态机） | 逐题评分（得分 + 点评 + 下一题） |
@@ -45,13 +49,16 @@ App1 采集器「项目追问采集器」                App2 模拟面试官「
 ## App1：项目追问采集器
 
 ```
-开始（项目材料 = sys.query）
-  └→ LLM：输出 {project, questions[8]} JSON
-      └→ 代码执行：解析 JSON + 拼 2 条 DELETE + 8 条 INSERT（单引号转义）
-          └→ 迭代（输入 sqls，Array[String]，共 10 条）
-               └→ SQL Execute：SQL 查询语句 = 当前迭代 item
-                   └→ 直接回复：✅ 已写入 question_bank / 项目 / 题数
+开始（文本 = sys.query；文件 = sys.files）
+  └→ 文档提取器：sys.files → text（无文件时为空）
+      └→ LLM：输出 {project, questions[8]} JSON
+          └→ 代码执行：解析 JSON + 拼 2 条 DELETE + 8 条 INSERT（单引号转义）
+              └→ 迭代（输入 sqls，Array[String]，共 10 条）
+                   └→ SQL Execute：SQL 查询语句 = 当前迭代 item
+                       └→ 直接回复：✅ 已写入 question_bank / 项目 / 题数
 ```
+
+> 材料支持两种方式：在输入框粘贴文本，或通过「功能 → 文件上传」上传 PDF / DOCX；文档内容由「文档提取器」节点转成文本。
 
 > 重新采集 = 覆盖：先删该项目的历史作答（attempts）和旧题（question_bank），再写入新 8 条，避免重复插入。
 
@@ -101,7 +108,7 @@ App1 采集器「项目追问采集器」                App2 模拟面试官「
 2. Dify 安装 Database 插件（作者 hjlarry），凭据填：
    `mysql+pymysql://<user>:<password>@<host>:3306/<db>`
 3. 工作室 → **导入 DSL**：`dsl/collector.yml` 与 `dsl/interviewer.yml`
-4. App1 预览里粘贴 `examples/sample-project.md`，发送（写入 8 题）
+4. App1 预览里粘贴 `examples/sample-project.md`，或上传 `examples/sample-project.docx` / `.pdf`，发送（写入 8 题）
 5. App2 预览里输入 `企业制度问答助手`，逐题回答
 
 > 导出的 `.ifpkg` 是 zip 包：`manifest.yaml` + `app.yaml`；`dsl/*.yml` 是解包出的 app.yaml。
@@ -118,5 +125,5 @@ App1 采集器「项目追问采集器」                App2 模拟面试官「
 - 同一项目重新采集会**覆盖旧题库并清空历史作答**（没有版本/归档）
 - 出题顺序随机（`ORDER BY RAND()`），同一轮顺序不可复现
 - 免费库 5MB，且 `max_user_connections` 较小（Dify 插件 + phpMyAdmin 同时用可能超限）
-- 题目是纯文本材料生成；App1 不支持上传 PDF/DOCX
+- App1 支持粘贴文本或上传 PDF / DOCX（需有文本层）；扫描件 PDF 不支持
 - 没有做"答完自动出报告"的导出功能；汇总只在对话里展示

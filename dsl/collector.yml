@@ -47,11 +47,11 @@ workflow:
       - .WEBP
       - .SVG
       allowed_file_types:
-      - image
+      - document
       allowed_file_upload_methods:
-      - local_file
       - remote_url
-      enabled: false
+      - local_file
+      enabled: true
       fileUploadConfig:
         attachment_image_file_size_limit: 2
         audio_file_size_limit: 50
@@ -65,12 +65,6 @@ workflow:
         skill_file_size_limit: 50
         video_file_size_limit: 100
         workflow_file_upload_limit: 10
-      image:
-        enabled: false
-        number_limits: 3
-        transfer_methods:
-        - local_file
-        - remote_url
       number_limits: 3
     opening_statement: ''
     retriever_resource:
@@ -88,19 +82,6 @@ workflow:
       voice: ''
   graph:
     edges:
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: start
-        targetType: llm
-      id: 1797344141146-llm
-      selected: false
-      source: '1797344141146'
-      sourceHandle: source
-      target: llm
-      targetHandle: target
-      type: custom
-      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -147,9 +128,34 @@ workflow:
         sourceType: iteration
         targetType: answer
       id: 1797347750653-source-answer-target
+      selected: false
       source: '1797347750653'
       sourceHandle: source
       target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1797344141146-source-1797582812248-target
+      source: '1797344141146'
+      sourceHandle: source
+      target: '1797582812248'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1797582812248-source-llm-target
+      source: '1797582812248'
+      sourceHandle: source
+      target: llm
       targetHandle: target
       type: custom
       zIndex: 0
@@ -162,11 +168,11 @@ workflow:
       height: 72
       id: '1797344141146'
       position:
-        x: 80
-        y: 282
+        x: -237.55428571428533
+        y: 261
       positionAbsolute:
-        x: 80
-        y: 282
+        x: -237.55428571428533
+        y: 261
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -178,7 +184,14 @@ workflow:
           enabled: false
           variable_selector: []
         memory:
-          query_prompt_template: 项目材料：{{#sys.query#}}}
+          query_prompt_template: '项目材料：
+
+            {{#sys.query#}}
+
+
+            附件内容（如有）：
+
+            {{#1797582812248.text#}}'
           role_prefix:
             assistant: ''
             user: ''
@@ -214,7 +227,7 @@ workflow:
       positionAbsolute:
         x: 380
         y: 282
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -282,7 +295,7 @@ workflow:
           sqls:
             children: null
             type: array[string]
-        selected: true
+        selected: false
         title: 代码执行
         type: code
         variables:
@@ -299,7 +312,7 @@ workflow:
       positionAbsolute:
         x: 680
         y: 422
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -572,8 +585,30 @@ workflow:
       type: custom
       width: 242
       zIndex: 1001
+    - data:
+        is_array_file: true
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - sys
+        - files
+      height: 104
+      id: '1797582812248'
+      position:
+        x: 60.724375000000464
+        y: 282
+      positionAbsolute:
+        x: 60.724375000000464
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
     viewport:
-      x: -181.42376795717303
-      y: 132.98092564600825
+      x: -570.4237679571729
+      y: 114.9809256460083
       zoom: 0.8061613762326362
   rag_pipeline_variables: []
